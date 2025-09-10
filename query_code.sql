@@ -1,0 +1,71 @@
+-- Query 1
+SHOW TABLES;
+
+SELECT
+    TABLE_NAME,
+    COLUMN_NAME,
+    CONSTRAINT_NAME,
+    REFERENCED_TABLE_NAME,
+    REFERENCED_COLUMN_NAME
+FROM
+    INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+WHERE
+    TABLE_SCHEMA = 'ArtsMuseum';
+
+-- Query 2
+SELECT * FROM ARTIST;
+
+-- Query 3
+SELECT Title FROM ART_OBJECT
+ORDER BY Year ASC;
+
+-- Query 4
+SELECT * FROM ART_OBJECT
+
+WHERE Id_no IN (
+    SELECT Art_Id
+    FROM EXHIBITION_ART
+    WHERE Ex_Name = 'The Tudors: Art and Majesty in Renaissance England'
+);
+
+-- Query 5
+SELECT * FROM ART_OBJECT
+WHERE Id_no IN (
+    SELECT Perm_col_id
+    FROM PERMANENT_COLLECTION
+    WHERE Status = 'On Display'
+);
+
+-- Query 6
+UPDATE PERMANENT_COLLECTION 
+SET Status = 'On Loan' 
+WHERE Perm_col_id = 'A01'; 
+
+DELIMITER //
+
+CREATE TRIGGER Log_Status_Change
+AFTER UPDATE ON PERMANENT_COLLECTION
+FOR EACH ROW
+BEGIN
+    IF NEW.Status <> OLD.Status THEN
+        INSERT INTO ARTWORK_STATUS_HISTORY (Art_ID, Previous_Status, Updated_Status, Change_Timestamp)
+        VALUES (NEW.Perm_col_id, OLD.Status, NEW.Status, NOW());
+    END IF;
+END //
+
+DELIMITER ;
+
+-- Query 7
+DELETE FROM ART_OBJECT
+WHERE Id_no = 'A01';
+
+DELIMITER //
+
+CREATE TRIGGER Delete_Artwork_From_Ex
+BEFORE DELETE ON ART_OBJECT
+FOR EACH ROW
+BEGIN
+    DELETE FROM EXHIBITION_ART WHERE Art_Id = OLD.Id_no;
+END //
+
+DELIMITER ;
