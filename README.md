@@ -1,9 +1,7 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/a66cFEvL)
 # Museum-Project
 ## Group Members
-- Aisha - Python Application Code
-- Hania - Conceptual Database Design + Query Code
-- Noor - Logical Database Design and Creation Code
+Aisha, Hania & Noor
 
 ## How to Use the Project
 1) Install Python and MySQL
